@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
 [project]
 name = "ndev-themes"
 dynamic = ["version"]
@@ -6,8 +10,7 @@ readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 authors = [
-  {name = "Tim Monko"},
-  {email = "timmonko@gmail.com"},
+    { name = "Tim Monko", email = "timmonko@gmail.com" }
 ]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
@@ -17,13 +20,13 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Image Processing",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 # napari can be included in dependencies if napari imports are required.
 # However, you should not include napari[all], napari[qt],
 # or any other Qt bindings directly (e.g. PyQt5, PySide2).
@@ -33,13 +36,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Allow easily installation with the full, default napari installation
-# (including Qt backend) using ndev-themes[all].
-all = ["napari[all]"]
-testing = [
-    "tox",
-    "pytest",  # https://docs.pytest.org/en/latest/contents.html
-    "pytest-cov",  # https://pytest-cov.readthedocs.io/en/latest/
+# napari with its default Qt backend and optional packages, except numba
+all = ["napari[qt,optional-base,bermuda]"]
+
+[dependency-groups]
+dev = [
+    "napari[qt,optional-base,bermuda]",
+    "npe2",
+    "pytest",
+    "pytest-cov",
+    "prek",
+    "ruff",
 ]
 
 [project.entry-points."napari.manifest"]
@@ -51,29 +58,16 @@ ndev-themes = "ndev_themes:napari.yaml"
 "Source Code" = "https://github.com/ndev-kit/ndev-themes"
 "User Support" = "https://github.com/ndev-kit/ndev-themes/issues"
 
-[build-system]
-requires = ["setuptools>=77.0.3", "wheel", "setuptools_scm"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools]
-include-package-data = true
-
-[tool.setuptools.packages.find]
-where = ["src"]
-
-[tool.setuptools.package-data]
-"*" = ["*.yaml"]
-
-[tool.setuptools_scm]
-write_to = "src/ndev_themes/_version.py"
+[tool.hatch.version]
+source = "vcs"
 fallback_version = "0.0.1+nogit"
 
-[tool.black]
-line-length = 79
-target-version = ['py310', 'py311', 'py312', 'py313']
+[tool.hatch.build.hooks.vcs]
+version-file = "src/ndev_themes/_version.py"
 
 [tool.ruff]
 line-length = 79
+format.quote-style = "single"
 lint.select = [
     "E", "F", "W", #flake8
     "UP", # pyupgrade
@@ -88,31 +82,15 @@ lint.select = [
     "SIM", # flake8-simplify
 ]
 lint.ignore = [
-    "E501", # line too long. let black handle this
+    "E501", # line too long. handled by formatter
     "UP006", "UP007", # type annotation. As using magicgui require runtime type annotation then we disable this.
 ]
 
-exclude = [
-    ".bzr",
-    ".direnv",
-    ".eggs",
-    ".git",
-    ".mypy_cache",
-    ".pants.d",
-    ".ruff_cache",
-    ".svn",
-    ".tox",
-    ".venv",
-    "__pypackages__",
-    "_build",
-    "buck-out",
-    "build",
-    "dist",
-    "node_modules",
-    "venv",
-    "*vendored*",
-    "*_vendor*",
-]
-
-target-version = "py310"
 fix = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = ["-ra", "--showlocals", "--strict-markers", "--strict-config"]
+xfail_strict = true
+log_cli_level = "INFO"
+testpaths = ["tests"]

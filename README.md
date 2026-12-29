@@ -3,7 +3,7 @@
 [![License BSD-3](https://img.shields.io/pypi/l/ndev-themes.svg?color=green)](https://github.com/ndev-kit/ndev-themes/raw/main/LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/ndev-themes.svg?color=green)](https://pypi.org/project/ndev-themes)
 [![Python Version](https://img.shields.io/pypi/pyversions/ndev-themes.svg?color=green)](https://python.org)
-[![tests](https://github.com/ndev-kit/ndev-themes/workflows/tests/badge.svg)](https://github.com/ndev-kit/ndev-themes/actions)
+[![ci](https://github.com/ndev-kit/ndev-themes/actions/workflows/ci.yml/badge.svg)](https://github.com/ndev-kit/ndev-themes/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/ndev-kit/ndev-themes/branch/main/graph/badge.svg)](https://codecov.io/gh/ndev-kit/ndev-themes)
 [![napari hub](https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/ndev-themes)](https://napari-hub.org/plugins/ndev-themes)
 [![npe2](https://img.shields.io/badge/plugin-npe2-blue?link=https://napari.org/stable/plugins/index.html)](https://napari.org/stable/plugins/index.html)
@@ -45,9 +45,7 @@ pip install git+https://github.com/ndev-kit/ndev-themes.git
 ```
 
 ## Contributing
-
-Contributions are very welcome. Tests can be run with [tox], please ensure
-the coverage at least stays the same before you submit a pull request.
+Contributions are welcome! See the [ndev-kit contributing guide](https://github.com/ndev-kit/.github/blob/main/CONTRIBUTING.md) for setup and tests.
 
 ## License
 
@@ -72,6 +70,5 @@ If you encounter any problems, please [file an issue] along with a detailed desc
 [file an issue]: https://github.com/ndev-kit/ndev-themes/issues
 
 [napari]: https://github.com/napari/napari
-[tox]: https://tox.readthedocs.io/en/latest/
 [pip]: https://pypi.org/project/pip/
 [PyPI]: https://pypi.org/
