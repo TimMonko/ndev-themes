@@ -41,7 +41,7 @@ all = ["napari[pyqt6,optional-base,bermuda]>=0.6.0"]
 
 [dependency-groups]
 dev = [
-    "napari[pyqt6,optional-base,bermuda]>=0.6.0",
+    "napari[pyqt6]>=0.6.0",
     "npe2>=0.7.6",
     "pytest>=8.0",
     "pytest-cov>=6.0",
