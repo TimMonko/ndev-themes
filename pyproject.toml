@@ -31,9 +31,7 @@ requires-python = ">=3.11"
 # However, you should not include napari[all], napari[qt],
 # or any other Qt bindings directly (e.g. PyQt5, PySide2).
 # See best practices: https://napari.org/stable/plugins/building_a_plugin/best_practices.html
-dependencies = [
-    "numpy>=1.26",
-]
+dependencies = []
 
 [project.optional-dependencies]
 # napari with PyQt6 and its optional packages, except numba
