@@ -37,6 +37,8 @@ If napari is not already installed, you can install `ndev-themes` with napari an
 pip install "ndev-themes[all]"
 ```
 
+The themes need napari 0.7 or newer. On older versions napari still works, but the themes may not show up.
+
 
 To install latest development version :
 
