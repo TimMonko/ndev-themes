@@ -23,6 +23,10 @@ A warm and cozy theme with brownish colors, intended to introduce a gray canvas 
 
 ![ndev-cozy theme](https://raw.githubusercontent.com/ndev-kit/ndev-themes/main/resources/ndev-cozy.png)
 
+Text and icons meet the WCAG 2.1 AA contrast limits for the color pairs in napari's [theme sample], shown here with the theme:
+
+![napari's theme sample in ndev-cozy, with its table of contrast ratios](https://raw.githubusercontent.com/ndev-kit/ndev-themes/main/resources/ndev-cozy-sampler.png)
+
 ## Installation
 
 You can install `ndev-themes` via [pip]:
@@ -74,3 +78,4 @@ If you encounter any problems, please [file an issue] along with a detailed desc
 [napari]: https://github.com/napari/napari
 [pip]: https://pypi.org/project/pip/
 [PyPI]: https://pypi.org/
+[theme sample]: https://napari.org/stable/gallery/theme_sample.html
