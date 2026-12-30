@@ -38,14 +38,13 @@ dependencies = [
 [project.optional-dependencies]
 # napari with PyQt6 and its optional packages, except numba
 all = [
-    "napari[pyqt6,optional-base]>=0.5.4",
-    "bermuda>=0.1.5",  # not napari[bermuda], which needs napari 0.6
+    "napari[pyqt6,optional-base,bermuda]>=0.7.0",
 ]
 
 [dependency-groups]
 dev = [
-    "napari[pyqt6]>=0.5.4",
-    "npe2>=0.7.6",
+    "napari[pyqt6]>=0.7.0",
+    "npe2>=0.8.1",
     "pytest>=8.0",
     "pytest-cov>=6.0",
     "prek>=0.3",
